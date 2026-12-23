@@ -1,0 +1,70 @@
+// tools/math3-content.mjs — כותב את content/math3.json. מקור אחד לתוכן האי (תחנות, מפרטי מחוללים וארגז הכלים).
+// הרצה: node tools/math3-content.mjs
+import { writeFileSync } from 'fs';
+const S = (id, title, emoji, skill, about, gen, count, pos) => ({ id, title, emoji, skill, about, pos, count, gen });
+const island = {
+  format: 1, id: 'math3', contentVersion: '2026.12.22-1',
+  title: 'אי המספרים', subtitle: 'מסע חשבון עם ג׳רלד', description: 'דרכים חכמות לחשב וסדר פעולות החשבון – כיתה ג׳',
+  subject: 'חשבון', grade: 3, source: 'ספר מתמטיקה – סדר פעולות החשבון (עם המורה, עמודים 1 ו־3), בקבוקים ומטבעות',
+  theme: 'numbers', practiceOpen: true, levels: true,
+  welcome: 'היי! אני ג׳רלד. בואי נגלה יחד דרכים חכמות לחשב!', trail: 'תחנה אחרי תחנה באי המספרים',
+  map: { start: [50, 95], path: [[50, 95], [28, 86], [50, 80], [72, 73], [52, 65], [30, 58], [50, 51], [72, 45], [52, 38], [30, 31], [52, 24], [72, 18], [44, 11]] },
+  stations: [
+    S('add', 'קפיצה לעשרת', '🦘', 'add', 'חיבור עד 100: משלימים לעשרת, או מעגלים ומתקנים.',
+      [{ gen: 'addBridge', opts: { strategy: 'bridge', small: true } }, { gen: 'addBridge', opts: { strategy: 'bridge' }, w: 2 }, { gen: 'addBridge', opts: { strategy: 'round' }, w: 2 }, { gen: 'addBridge', opts: {} }], 6, [28, 86]),
+    S('sub', 'יורדים לעשרת', '🛝', 'sub', 'חיסור עד 100: יורדים קודם עד העשרת, או מעגלים ומתקנים.',
+      [{ gen: 'subBridge', opts: { strategy: 'bridge', small: true } }, { gen: 'subBridge', opts: { strategy: 'bridge' }, w: 2 }, { gen: 'subBridge', opts: { strategy: 'round' }, w: 2 }, { gen: 'subBridge', opts: {} }], 6, [50, 80]),
+    S('place', 'עשרות ויחידות', '🧱', 'place', 'מפרקים כל מספר לעשרות ויחידות.',
+      [{ gen: 'place', opts: { op: '+' } }, { gen: 'place', opts: { op: '-' } }], 6, [72, 73]),
+    S('mul', 'עוגנים והכפלה', '⚓', 'mul', 'כפל עד 10×10: מתחילים מעוגן 2, 5 או 10, או מכפילים.',
+      [{ gen: 'anchor', opts: { anchors: true } }, { gen: 'anchor', opts: {} }, { gen: 'anchor', opts: { factors: [4, 6, 8] } }, { gen: 'anchor', opts: { factors: [7, 9] } }], 6, [52, 65]),
+    S('split', 'פירוק בכפל', '✂️', 'split', 'עד 20 כפול מספר חד־ספרתי: 10 ועוד מה שנשאר – וכופלים את שני החלקים.',
+      [{ gen: 'splitMul', opts: {} }], 5, [30, 58]),
+    S('family', 'משפחות תרגילים', '👨‍👩‍👧', 'family', 'כפל וחילוק הם משפחה אחת. חילוק – בלי שארית.',
+      [{ gen: 'family', opts: { kind: 'four' } }, { gen: 'family', opts: { kind: 'div' } }, { gen: 'family', opts: { kind: 'div' } }], 6, [50, 51]),
+    S('ops2', 'קשת אחת, שתי פעולות', '🌈', 'ops2', 'סדר פעולות החשבון: קודם כפל וחילוק, אחר כך חיבור וחיסור – משמאל לימין.',
+      [{ gen: 'ops', opts: { patterns: ['A+M*M', 'A-M*M', 'M*M+A', 'M*M-A'] } }, { gen: 'ops', opts: { patterns: ['A+D/M', 'A-D/M', 'D/M+A', 'D/M-A'] } }, { gen: 'ops', opts: { patterns: ['M*M/M', 'D/M*M', 'A-A+A'] } }], 6, [72, 45]),
+    S('ops3', 'שלוש פעולות', '🎢', 'ops3', 'תרגילים ארוכים: קשת אחרי קשת, עד הסוף.',
+      [{ gen: 'ops', opts: { three: true } }], 6, [52, 38]),
+    S('market', 'השוק', '🛒', 'market', 'קופסאות, בקבוקים ומטבעות של 1, 2 ו־5: מתמונה לתרגיל ומתרגיל לתמונה.',
+      [{ gen: 'market', opts: { scene: 'coins' } }, { gen: 'market', opts: { scene: 'boxes' } }, { gen: 'market', opts: { kind: 'pick' } }, { gen: 'market', opts: { scene: 'coins' } }, { gen: 'market', opts: { scene: 'boxes' } }, { gen: 'market', opts: { kind: 'pick', scene: 'coins' } }], 6, [30, 31]),
+    S('coins10', 'מטבעות של 10', '🪙', 'market10', 'הרחבה: גם מטבעות של 10 ש״ח.',
+      [{ gen: 'market', opts: { scene: 'coins', ten: true } }, { gen: 'market', opts: { kind: 'pick', scene: 'coins', ten: true } }], 4, [52, 24]),
+    S('detective', 'הבלשים', '🔎', 'detective', 'ג׳רלד פתר וטעה. מוצאים איפה, מסבירים מה קרה, ומתקנים.',
+      [{ gen: 'detective', opts: { mistake: 'appear' } }, { gen: 'detective', opts: { mistake: 'addsub' } }, { gen: 'detective', opts: { mistake: 'muldiv' } }, { gen: 'detective', opts: { mistake: 'drop' } }, { gen: 'detective', opts: { mistake: 'round' } }, { gen: 'detective', opts: { mistake: 'partial' } }], 6, [72, 18])
+  ],
+  finale: { id: 'final', title: 'אוצר המספרים', pos: [44, 11], count: 10, badge: 'אלופת הדרכים החכמות!' },
+  toolbox: [
+    { id: 'bridge', emoji: '🦘', title: 'משלימים לעשרת', short: '38 + 27', skills: ['add'], example: { gen: 'addBridge', opts: { a: 38, b: 27, strategy: 'bridge' } }, path: 'bridge',
+      why: 'קל לחשב כשמגיעים למספר עגול. מפרקים את המספר השני לשני חלקים: חלק שמשלים לעשרת, ועוד מה שנשאר. לא הוספנו ולא הורדנו כלום – רק חילקנו את הקפיצה לשתיים.' },
+    { id: 'round-add', emoji: '🎯', title: 'מעגלים ומתקנים (חיבור)', short: '46 + 29', skills: ['add'], example: { gen: 'addBridge', opts: { a: 46, b: 29, strategy: 'round' } }, path: 'round',
+      why: 'במקום 29 מוסיפים 30 – זה קל. אבל הוספנו 1 יותר מדי, אז מורידים אותו. התוצאה נשארת אותה תוצאה, כי מה שהוספנו בכוונה – הורדנו.' },
+    { id: 'bridge-sub', emoji: '🛝', title: 'יורדים לעשרת', short: '52 − 27', skills: ['sub'], example: { gen: 'subBridge', opts: { a: 52, b: 27, strategy: 'bridge' } }, path: 'bridge',
+      why: 'מורידים קודם את העשרות. אחר כך יורדים עד העשרת העגולה, ומשם ממשיכים. מורידים בדיוק אותה כמות – רק בכמה קפיצות קטנות.' },
+    { id: 'round-sub', emoji: '🎯', title: 'מעגלים ומתקנים (חיסור)', short: '63 − 28', skills: ['sub'], example: { gen: 'subBridge', opts: { a: 63, b: 28, strategy: 'round' } }, path: 'round',
+      why: 'במקום להוריד 28 מורידים 30. הורדנו 2 יותר מדי – אז מחזירים אותם. שימי לב: בחיסור מתקנים בחיבור.' },
+    { id: 'place', emoji: '🧱', title: 'עשרות ויחידות', short: '46 + 32', skills: ['place', 'add', 'sub'], example: { gen: 'place', opts: { op: '+', a: 46, b: 32 } }, path: 'place',
+      why: 'כל מספר בנוי מעשרות ויחידות: 46 זה 4 עשרות ו־6 יחידות. מחברים עשרות עם עשרות ויחידות עם יחידות – כמו לסדר מקלות ליד מקלות וקוביות ליד קוביות.' },
+    { id: 'anchor5', emoji: '⚓', title: 'עוגן 5', short: '6 × 4', skills: ['mul', 'family'], example: { gen: 'anchor', opts: { a: 6, b: 4 } }, path: 'from5',
+      why: '5 פעמים משהו – זה חצי מ־10 פעמים. מ־5 קל להגיע ל־6 (עוד קבוצה) או ל־4 (קבוצה פחות). במערך רואים את זה: 5 שורות ועוד שורה אחת.' },
+    { id: 'anchor10', emoji: '🔟', title: 'עוגן 10', short: '9 × 6', skills: ['mul'], example: { gen: 'anchor', opts: { a: 9, b: 6 } }, path: 'from10',
+      why: '10 פעמים מספר – קל: 10 × 6 = 60. 9 פעמים זה קבוצה אחת פחות, אז מורידים 6. במערך: 10 שורות, ושורה אחת מחוקה.' },
+    { id: 'double', emoji: '🪞', title: 'הכפלה', short: '8 × 6', skills: ['mul'], example: { gen: 'anchor', opts: { a: 8, b: 6 } }, path: 'double',
+      why: '8 זה פעמיים 4. אם יודעים 4 × 6, מכפילים: אותו דבר עוד פעם. גם 4 זה פעמיים 2, ו־6 זה פעמיים 3.' },
+    { id: 'split', emoji: '✂️', title: 'פירוק בכפל', short: '17 × 5', skills: ['split'], example: { gen: 'splitMul', opts: { n: 17, m: 5 } }, path: 'split',
+      why: '17 קבוצות של 5 – זה 10 קבוצות ועוד 7 קבוצות. כופלים כל חלק ב־5 ומחברים. חשוב: גם החלק הקטן (7) נכפל ב־5!' },
+    { id: 'family', emoji: '👨‍👩‍👧', title: 'משפחת תרגילים', short: '6, 7, 42', skills: ['family', 'mul'], example: { gen: 'family', opts: { a: 6, b: 7, kind: 'four' } }, path: 'family',
+      why: 'אותו מערך מראה ארבעה תרגילים: 6 × 7 ו־7 × 6 (מסובבים), ו־42 : 6 ו־42 : 7 (מחלקים לשורות או לעמודות). מי שיודעת תרגיל אחד – יודעת את כל המשפחה.' },
+    { id: 'div', emoji: '🔁', title: 'חילוק דרך כפל', short: '42 : 6', skills: ['family', 'ops2', 'ops3'], example: { gen: 'family', opts: { a: 6, b: 7, kind: 'div' } }, path: 'bymul',
+      why: 'חילוק הוא כפל הפוך. 42 : 6 שואל: 6 כפול כמה זה 42? מוצאים את המספר החסר בכפל – וזו התשובה.' },
+    { id: 'order', emoji: '🌈', title: 'סדר פעולות החשבון', short: '5 × 3 + 6 × 4', skills: ['ops2', 'ops3', 'detective'], example: { gen: 'ops', opts: { tokens: [5, '*', 3, '+', 6, '*', 4], three: true } },
+      why: 'קודם כפל וחילוק, משמאל לימין. אחר כך חיבור וחיסור, משמאל לימין. בכל פעם מסמנים בקשת פעולה אחת, מחשבים אותה, וכותבים מחדש את התרגיל עם התוצאה.',
+      tip: 'לא כל שינוי בסדר הוא טעות: ב־5 × 3 + 6 × 4 אפשר להתחיל גם מ־6 × 4 – שתי המכפלות לא תלויות זו בזו. בכיתה נוהגים משמאל לימין.' },
+    { id: 'ltr', emoji: '➡️', title: 'חיבור וחיסור – משמאל לימין', short: '37 − 16 + 4', skills: ['ops2', 'ops3', 'detective'], example: { gen: 'ops', opts: { tokens: [37, '-', 16, '+', 4] } },
+      why: 'כשיש רק חיבור וחיסור, מתחילים משמאל. אם מחברים קודם (16 + 4) ומחסרים אחר כך – יוצאת תוצאה אחרת, וזו טעות.' },
+    { id: 'coins', emoji: '🪙', title: 'מטבעות וקופסאות', short: '5 × 3 + 2 × 5', skills: ['market', 'market10'], example: { gen: 'market', opts: { sceneData: { kind: 'coins', coins: [{ v: 5, c: 3 }, { v: 2, c: 5 }] } } },
+      why: 'כל קבוצה שווה היא כפל: 3 מטבעות של 5 זה 5 × 3. קבוצות שונות מחברים. אפשר לכתוב בכל סדר – העיקר שהתרגיל מספר את מה שבתמונה.' }
+  ]
+};
+writeFileSync(new URL('../content/math3.json', import.meta.url), JSON.stringify(island, null, 1) + '\n');
+console.log('content/math3.json: ' + island.stations.length + ' stations, ' + island.toolbox.length + ' tools');

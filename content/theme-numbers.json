@@ -1,0 +1,23 @@
+{
+  "numbers": {
+    "label": "אי המספרים (ממלא מקום עד האיורים)",
+    "colors": {
+      "sky": "#cfeefd",
+      "bg": "#fbf6e8",
+      "ink": "#25343a",
+      "accent": "#2e8bb8",
+      "accentDark": "#1f6588",
+      "soft": "#e4f3fa",
+      "warm": "#ffc83d",
+      "card": "#ffffff",
+      "muted": "#6a7a80"
+    },
+    "art": {
+      "map": "art/themes/numbers/map.svg",
+      "thumb": "art/themes/numbers/island-thumb.svg",
+      "title": "art/themes/numbers/title-bg.svg",
+      "station": "art/themes/numbers/stepping-stone.svg",
+      "dock": "art/themes/numbers/avatar-dock.svg"
+    }
+  }
+}

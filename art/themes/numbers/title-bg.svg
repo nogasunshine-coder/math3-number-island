@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice"><rect width="400" height="600" fill="#bfe6f7"/>
+<ellipse cx="200" cy="560" rx="320" ry="120" fill="#f4e3b5"/><ellipse cx="200" cy="580" rx="290" ry="100" fill="#a9d98a"/>
+<g font-family="Arial" font-weight="700" fill="#ffffff" opacity=".6" font-size="44"><text x="40" y="120">7</text><text x="320" y="90">+</text><text x="300" y="260">×</text><text x="60" y="330">=</text><text x="190" y="200">3</text></g></svg>
