@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f7"/><stop offset="1" stop-color="#8fd0ee"/></linearGradient></defs>
-<rect width="300" height="400" fill="url(#s)"/>
-<g fill="#ffffff" opacity=".35"><circle cx="40" cy="60" r="3"/><circle cx="250" cy="120" r="2.5"/><circle cx="30" cy="300" r="2"/><circle cx="270" cy="330" r="3"/></g>
-<path d="M150 18 C230 20 280 70 272 150 C266 220 290 270 262 330 C236 384 120 392 60 366 C14 344 22 280 30 230 C38 170 12 120 40 70 C64 30 100 18 150 18Z" fill="#f4e3b5" stroke="#e2c98c" stroke-width="4"/>
-<path d="M150 34 C220 38 258 80 252 150 C246 214 266 266 244 318 C222 366 124 372 72 350 C36 332 42 280 48 232 C56 176 34 124 58 80 C78 46 110 34 150 34Z" fill="#a9d98a"/>
-<g fill="#7dbf63"><circle cx="80" cy="110" r="14"/><circle cx="226" cy="200" r="16"/><circle cx="70" cy="270" r="12"/><circle cx="210" cy="320" r="11"/></g>
-<g font-family="Arial" font-weight="700" fill="#5a9b48" opacity=".55" font-size="18"><text x="196" y="80">+</text><text x="62" y="190">×</text><text x="232" y="262">:</text><text x="110" y="330">−</text><text x="150" y="150">=</text></g>
-<text x="150" y="392" text-anchor="middle" font-family="Arial" font-size="9" fill="#3b6c86" opacity=".7">placeholder map</text></svg>

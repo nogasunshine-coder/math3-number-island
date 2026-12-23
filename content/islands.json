@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "about": "רשימת האיים. world = מיקום באחוזים על איור מפת העולם (מרכז האי).",
+  "islands": [
+    {
+      "id": "math3",
+      "file": "math3.json",
+      "world": [
+        50,
+        40
+      ],
+      "thumb": "art/themes/numbers/island-thumb.png"
+    }
+  ]
+}

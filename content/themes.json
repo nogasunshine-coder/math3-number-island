@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "about": "ספריית ערכות עיצוב משותפת. אי בוחר ערכה לפי מזהה, ומשתמש בצבעים ובנכסים שכבר קיימים.",
+  "themes": {
+    "default": {
+      "label": "ברירת מחדל",
+      "colors": {
+        "sky": "#dbeafe",
+        "bg": "#f8fafc",
+        "ink": "#1e293b",
+        "accent": "#2563eb",
+        "accentDark": "#1e40af",
+        "soft": "#e0e7ff",
+        "warm": "#fcd34d",
+        "card": "#ffffff",
+        "muted": "#64748b"
+      },
+      "art": {
+        "map": "art/themes/numbers/map.png",
+        "thumb": "art/themes/numbers/island-thumb.png",
+        "title": "art/themes/numbers/title-bg.png"
+      }
+    },
+    "numbers": {
+      "label": "אי המספרים",
+      "colors": {
+        "sky": "#D5DEF0",
+        "bg": "#F4E9D8",
+        "ink": "#342E48",
+        "accent": "#66528F",
+        "accentDark": "#4B3A70",
+        "soft": "#EDE5F4",
+        "warm": "#F0C668",
+        "card": "#FFFDF8",
+        "muted": "#625A70",
+        "leaf": "#66528F",
+        "leaf-d": "#4B3A70",
+        "sun": "#F0C668",
+        "sun-d": "#C29A3E",
+        "coral": "#C77D8A",
+        "coral-d": "#9E5A67",
+        "wood": "#9A86BC",
+        "wood-d": "#6F5C93",
+        "wood-l": "#F7F0E2",
+        "paper": "#FFFDF8",
+        "paper-edge": "#E4DAEA",
+        "line": "#E2D8E6",
+        "sky-2": "#E6EBF6",
+        "viz-a": "#66528F",
+        "viz-a-d": "#4B3A70",
+        "viz-a-l": "#C9B8E0",
+        "viz-b": "#C77D8A",
+        "viz-b-d": "#9E5A67",
+        "viz-c": "#F0C668",
+        "viz-c-d": "#C29A3E",
+        "viz-d": "#A7B69B",
+        "viz-d-d": "#6E7F62",
+        "viz-soft": "#EDE5F4",
+        "viz-soft-d": "#BBA6D5",
+        "hl": "#FBF4E2",
+        "hl-d": "#EBD8A6"
+      },
+      "art": {
+        "map": "art/themes/numbers/map.png",
+        "thumb": "art/themes/numbers/island-thumb.png",
+        "title": "art/themes/numbers/title-bg.png",
+        "station": "art/themes/numbers/stepping-stone.png",
+        "dock": "art/themes/numbers/avatar-dock.png"
+      },
+      "dockLayout": {
+        "stage": 46,
+        "artTop": 0,
+        "artLeft": 2,
+        "artWidth": 96,
+        "front": 75,
+        "back": 49,
+        "frontW": 16.5,
+        "frontH": 64,
+        "backW": 13.5,
+        "backH": 50
+      }
+    }
+  }
+}

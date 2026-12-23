@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#cfeefd">
+<title>אי המספרים</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/math.css">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+<header id="hdr"></header>
+<main id="app" class="wrap"></main>
+<div id="banner" role="alert" hidden></div>
+<noscript>כדי לשחק צריך להפעיל JavaScript בדפדפן.</noscript>
+<script>
+// דפדפן ישן מדי (בלי ES Modules) – הודעה במקום מסך ריק. iOS 12 תומך.
+window.onerror = function (m, s, l, c) {
+  var a = document.getElementById('app');
+  if (a) a.innerHTML = '<div class="card err" style="direction:ltr;text-align:left"><b style="display:block;direction:rtl;text-align:right">אופס, משהו לא נטען 🙈 צלמו את המסך ושלחו</b>' + String(m).replace(/</g, '&lt;') + ' (' + String(s).split('/').pop() + ' ' + l + ':' + c + ')</div>';
+};
+</script>
+<script type="module" src="js/app.js"></script>
+<script nomodule>document.getElementById('app').textContent = 'הדפדפן הזה ישן מדי להפעלת המשחק.';</script>
+</body>
+</html>
